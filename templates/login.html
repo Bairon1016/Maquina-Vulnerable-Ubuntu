@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Login</title></head>
+<body>
+    <h2>Iniciar Sesión</h2>
+    <form method="GET">
+        <input type="text" name="usuario" placeholder="Usuario">
+        <button type="submit">Entrar</button>
+    </form>
+
+    {% if resultado %}
+        <h3>Resultados:</h3>
+        {% if resultado %}
+            <h3>Información del usuario:</h3>
+
+            {% for fila in resultado %}
+                <p><strong>ID:</strong> {{ fila[0] }}</p>
+                <p><strong>Nombre:</strong> {{ fila[1] }}</p>
+                <p><strong>Email:</strong> {{ fila[2] }}</p>
+                <p><strong>Contraseña:</strong> {{ fila[3] }}</p>
+                <hr>
+            {% endfor %}
+        {% endif %}
+    {% endif %}
+</body>
+</html>
